@@ -1,0 +1,22 @@
+name: Build SM64 PSX
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/malucard/sm64-psx:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile PS1 ISO
+        run: make -j4 VERSION=us
+
+      - name: Upload PS1 Game Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: sm64-psx-build
+          path: build/us_psx/*
